@@ -1,0 +1,32 @@
+# Copy to configs/labels.yaml and edit for your real 3-class scheme.
+# These definitions are used only for prompting and explanation generation.
+# They are not used to leak labels into evaluation.
+
+labels:
+  A:
+    name: "クラスA"
+    description: "このクラスの業務上の意味を1〜3文で書く。"
+    positive_cues:
+      - "クラスAらしい請求項表現・構成・判断軸を書く"
+    negative_cues:
+      - "クラスAではないと判断する典型条件を書く"
+    reviewer_notes:
+      - "専門家が迷う境界条件を書く"
+  B:
+    name: "クラスB"
+    description: "このクラスの業務上の意味を1〜3文で書く。"
+    positive_cues:
+      - "クラスBらしい請求項表現・構成・判断軸を書く"
+    negative_cues:
+      - "クラスBではないと判断する典型条件を書く"
+    reviewer_notes:
+      - "クラスA/Cとの境界を書く"
+  C:
+    name: "クラスC"
+    description: "このクラスの業務上の意味を1〜3文で書く。"
+    positive_cues:
+      - "クラスCらしい請求項表現・構成・判断軸を書く"
+    negative_cues:
+      - "クラスCではないと判断する典型条件を書く"
+    reviewer_notes:
+      - "レビュー不要・保留などの運用なら、その条件を書く"

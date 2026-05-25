@@ -1,0 +1,6 @@
+data/
+models/
+reports/
+*.pyc
+__pycache__/
+.cache/

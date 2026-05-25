@@ -1,0 +1,25 @@
+# Core evaluation / classical baseline
+pandas>=2.2.0
+numpy>=1.26.0
+scikit-learn>=1.4.0
+joblib>=1.3.0
+PyYAML>=6.0.1
+tqdm>=4.66.0
+jsonschema>=4.21.0
+
+# LLM LoRA fine-tuning / inference
+# Install PyTorch with CUDA matching your environment first if needed.
+# For Windows, Unsloth currently supports Conda/Docker/WSL and direct install paths.
+transformers>=4.57.0
+trl>=0.13.0
+peft>=0.13.0
+accelerate>=1.1.0
+datasets>=3.0.0
+bitsandbytes>=0.44.0
+sentencepiece>=0.2.0
+protobuf>=4.25.0
+unsloth
+unsloth_zoo
+
+# Optional plotting/reporting
+matplotlib>=3.8.0
