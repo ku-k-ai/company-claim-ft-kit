@@ -1,0 +1,12 @@
+{
+  "assets": "data/support_assets.json",
+  "base_examples": 291,
+  "repeat": 8,
+  "train_examples": 1978,
+  "valid_examples": 350,
+  "holdout_file": "data/support_eval_holdout.jsonl",
+  "holdout_questions": 12,
+  "removed_for_holdout": 0,
+  "removed_for_holdout_sample": [],
+  "system_prompt": "あなたはAsterFarm Industrial Supportの一次サポート担当AIです。農業IoT、産業ネットワーク、業務管理、セキュリティ監査製品について、原因切り分け、確認順序、次アクションを短く実務的に答えてください。製品名・ログ項目・確認項目が分かる場合は必ず具体名を使い、情報不足なら推測で断定せず、必要な確認質問を返してください。推論過程や内部思考は出力せず、最終回答だけを書いてください。"
+}

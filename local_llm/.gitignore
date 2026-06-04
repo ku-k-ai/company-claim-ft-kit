@@ -1,0 +1,32 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+.venv-wsl
+
+# Editable-install metadata
+*.egg-info/
+
+# Generated training datasets from superseded experiments
+data/sft/
+data/support_sft/
+data/support_sft_holdout/
+data/support_sft_holdout_v1/
+data/support_sft_holdout_v2/
+data/support_sft_holdout_v3/
+
+# Model artifacts: keep only the final leak-checked adapter and v4 reports.
+outputs/*
+!outputs/eval_reports/
+outputs/eval_reports/*
+!outputs/eval_reports/qwen35-9b-holdout-base-v4.json
+!outputs/eval_reports/qwen35-9b-holdout-tuned-v4.json
+!outputs/qwen35-9b-support-lora-holdout-v4/
+outputs/qwen35-9b-support-lora-holdout-v4/checkpoint-*/
+outputs/qwen35-9b-support-lora-holdout-v4/tokenizer.json

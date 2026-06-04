@@ -1,0 +1,93 @@
+{
+  "company": "AsterFarm Industrial Support",
+  "products": [
+    {
+      "product_id": "PX-001",
+      "name": "SmartHarvest Edge",
+      "category": "農業IoT",
+      "description": "ビニールハウス内の温度・湿度・土壌水分を監視し、異常時にLINE通知するエッジ端末",
+      "signals": ["temperature_c", "humidity_pct", "soil_moisture_pct", "fan_state", "irrigation_event", "line_notify_status"],
+      "integrations": ["LINE通知", "温湿度センサー", "土壌水分センサー", "換気扇制御ログ"],
+      "issues": [
+        {
+          "key": "humidity_alert_loop",
+          "label": "湿度アラート頻発",
+          "symptoms": ["湿度アラートが何度も出る", "夜間だけ湿度通知が止まらない", "結露が多い"],
+          "checks": ["直近24時間のhumidity_pct推移", "soil_moisture_pctがしきい値を超えていないか", "fan_stateと換気扇制御ログ", "湿度センサーの校正日", "LINE通知ルールの重複"],
+          "actions": ["灌水時刻を一時的にずらす", "換気扇の自動制御しきい値を確認する", "湿度センサーを乾いた布で清掃し再校正する"],
+          "escalate": "湿度値が常時95%以上で固定される場合はセンサー故障として交換手配"
+        },
+        {
+          "key": "line_notify_missing",
+          "label": "LINE通知不達",
+          "symptoms": ["異常値なのにLINEが来ない", "管理者だけ通知されない", "通知テストに失敗する"],
+          "checks": ["line_notify_status", "通知トークンの有効期限", "端末の時刻同期", "Wi-FiのRSSI", "通知先グループの権限"],
+          "actions": ["通知トークンを再発行する", "端末時刻をNTP同期する", "通知テストを1件だけ送る"],
+          "escalate": "通知テストがHTTP 401/403の場合は認証設定を再発行"
+        }
+      ]
+    },
+    {
+      "product_id": "VX-884",
+      "name": "AsterLink Mini",
+      "category": "産業ネットワーク",
+      "description": "工場内の旧式PLCをMQTTに接続する小型ゲートウェイ",
+      "signals": ["mqtt_connect_state", "broker_latency_ms", "rs485_error_count", "keepalive_sec", "power_voltage_v"],
+      "integrations": ["MQTTブローカー", "RS-485", "旧式PLC", "DINレール電源"],
+      "issues": [
+        {
+          "key": "mqtt_disconnect",
+          "label": "MQTT切断",
+          "symptoms": ["5分おきにMQTTが切れる", "PLCデータが欠落する", "broker reconnectが多い"],
+          "checks": ["mqtt_connect_state", "broker_latency_ms", "keepalive_sec", "電源電圧power_voltage_v", "RS-485終端抵抗", "ブローカーの同時接続数"],
+          "actions": ["keepaliveを60秒以上にする", "RS-485終端抵抗を確認する", "DINレール電源の瞬低ログを確認する"],
+          "escalate": "rs485_error_countが継続増加する場合は配線と終端抵抗を現地確認"
+        },
+        {
+          "key": "plc_mapping_error",
+          "label": "PLCマッピング不整合",
+          "symptoms": ["温度値が桁違い", "レジスタ値が入れ替わる", "一部タグだけ0になる"],
+          "checks": ["Modbusアドレス", "エンディアン設定", "スケール係数", "PLC側の保持レジスタ表"],
+          "actions": ["タグ定義CSVを再読込する", "エンディアン設定を現場PLCに合わせる", "スケール係数を1点校正する"],
+          "escalate": "PLCメーカー仕様書と実測値が一致しない場合は設定表を添付して二次対応"
+        }
+      ]
+    },
+    {
+      "product_id": "QN-210",
+      "name": "Mizukumo Ledger",
+      "category": "業務管理",
+      "description": "小規模店舗向けに日次売上と仕入れを自動照合するローカル台帳アプリ",
+      "signals": ["daily_sales_total", "purchase_total", "csv_import_status", "ledger_diff_jpy", "backup_status"],
+      "integrations": ["POS CSV", "仕入れCSV", "ローカルSQLite", "日次バックアップ"],
+      "issues": [
+        {
+          "key": "ledger_mismatch",
+          "label": "売上仕入れ不一致",
+          "symptoms": ["日次差額が消えない", "仕入れだけ二重計上される", "CSV取込後に差額が出る"],
+          "checks": ["ledger_diff_jpy", "CSVの文字コード", "税区分", "同一伝票番号の重複", "締め時刻"],
+          "actions": ["重複伝票を除外して再取込する", "税区分を税込/税抜で統一する", "締め時刻をPOSと合わせる"],
+          "escalate": "差額が同一伝票番号に集中する場合はCSVサンプルを添付"
+        }
+      ]
+    },
+    {
+      "product_id": "RB-777",
+      "name": "NebulaGuard Lite",
+      "category": "セキュリティ",
+      "description": "USBメモリ経由の持ち出しファイルを検査し、社内ポリシー違反を記録する監査ツール",
+      "signals": ["usb_scan_status", "policy_violation_count", "quarantine_status", "agent_version", "last_policy_sync"],
+      "integrations": ["USB監査", "ポリシー同期", "隔離フォルダ", "監査レポートCSV"],
+      "issues": [
+        {
+          "key": "false_positive",
+          "label": "誤検知",
+          "symptoms": ["許可ファイルが隔離される", "毎回同じテンプレートが違反扱い", "監査CSVに誤検知が多い"],
+          "checks": ["policy_violation_count", "ポリシー例外リスト", "agent_version", "last_policy_sync", "隔離理由コード"],
+          "actions": ["ポリシーを同期する", "例外リストへハッシュを追加する", "隔離理由コードを確認する"],
+          "escalate": "最新ポリシーでも誤検知する場合はファイルハッシュと理由コードを二次対応へ"
+        }
+      ]
+    }
+  ]
+}

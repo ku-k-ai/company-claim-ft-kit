@@ -1,0 +1,5 @@
+product_id,name,category,description,price_jpy,release_date,aliases
+PX-001,SmartHarvest Edge,農業IoT,ビニールハウス内の温度・湿度・土壌水分を監視し、異常時にLINE通知するエッジ端末です。,49800,2026-02-14,スマートハーベスト|ハーベスト端末
+VX-884,AsterLink Mini,産業ネットワーク,工場内の旧式PLCをMQTTに接続する小型ゲートウェイです。,32800,2025-11-03,アスターリンク|Aster Mini
+QN-210,Mizukumo Ledger,業務管理,小規模店舗向けに日次売上と仕入れを自動照合するローカル台帳アプリです。,19800,2026-01-20,水雲レジャー|ミズクモ
+RB-777,NebulaGuard Lite,セキュリティ,USBメモリ経由の持ち出しファイルを検査し、社内ポリシー違反を記録する監査ツールです。,76800,2025-09-18,ネビュラガード|Nebula Lite
